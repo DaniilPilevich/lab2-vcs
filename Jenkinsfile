@@ -52,7 +52,7 @@ pipeline {
                 echo 'Сохранение артефакта...'
                 bat '''
                     if not exist artifacts mkdir artifacts
-                    echo Build %BUILD_NUMBER%> artifacts\\build.txt
+                    echo Build %BUILD_NUMBER% > artifacts\\build.txt
                     dotnet publish NotificationSystem\\NotificationSystem.csproj -c Release -o artifacts\\publish
                 '''
                 archiveArtifacts artifacts: 'artifacts/**', allowEmptyArchive: true
