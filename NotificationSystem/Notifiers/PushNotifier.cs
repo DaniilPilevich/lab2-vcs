@@ -1,23 +1,21 @@
-using NotificationSystem.Abstractions;
-using NotificationSystem.Models;
-using Serilog;
+// <copyright file="PushNotifier.cs" company="BarSU IST-41">
+// Copyright (c) BarSU IST-41. Laboratory work, variant 7.
+// </copyright>
 
-namespace NotificationSystem.Notifiers;
-
-public sealed class PushNotifier : INotifier
+namespace NotificationSystem.Notifiers
 {
-    private readonly string _firebaseKey;
-
-    public PushNotifier(string firebaseKey)
+    /// <summary>
+    /// Канал push-уведомлений.
+    /// </summary>
+    public sealed class PushNotifier : NotifierBase
     {
-        _firebaseKey = firebaseKey;
-    }
-
-    public string ChannelName => "PUSH";
-
-    public void Send(User user, string message)
-    {
-        Log.Information("[PUSH] Отправка клиенту {Name} (Key: {Key}): {Message}",
-            user.Name, _firebaseKey, message);
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PushNotifier"/> class.
+        /// </summary>
+        /// <param name="firebaseKey">Ключ поставщика push. В журнал не записывается.</param>
+        public PushNotifier(string firebaseKey)
+            : base(firebaseKey, "PUSH")
+        {
+        }
     }
 }

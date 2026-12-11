@@ -1,23 +1,21 @@
-using NotificationSystem.Abstractions;
-using NotificationSystem.Models;
-using Serilog;
+// <copyright file="TelegramNotifier.cs" company="BarSU IST-41">
+// Copyright (c) BarSU IST-41. Laboratory work, variant 7.
+// </copyright>
 
-namespace NotificationSystem.Notifiers;
-
-public sealed class TelegramNotifier : INotifier
+namespace NotificationSystem.Notifiers
 {
-    private readonly string _botToken;
-
-    public TelegramNotifier(string botToken)
+    /// <summary>
+    /// Канал Telegram. Подключается без изменения NotificationService.
+    /// </summary>
+    public sealed class TelegramNotifier : NotifierBase
     {
-        _botToken = botToken;
-    }
-
-    public string ChannelName => "TELEGRAM";
-
-    public void Send(User user, string message)
-    {
-        Log.Information("[TELEGRAM] Отправка @{Name} (Token: {Token}): {Message}",
-            user.Name, _botToken, message);
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TelegramNotifier"/> class.
+        /// </summary>
+        /// <param name="botToken">Токен бота. В журнал не записывается.</param>
+        public TelegramNotifier(string botToken)
+            : base(botToken, "TELEGRAM")
+        {
+        }
     }
 }

@@ -1,23 +1,21 @@
-using NotificationSystem.Abstractions;
-using NotificationSystem.Models;
-using Serilog;
+// <copyright file="EmailNotifier.cs" company="BarSU IST-41">
+// Copyright (c) BarSU IST-41. Laboratory work, variant 7.
+// </copyright>
 
-namespace NotificationSystem.Notifiers;
-
-public sealed class EmailNotifier : INotifier
+namespace NotificationSystem.Notifiers
 {
-    private readonly string _smtpServer;
-
-    public EmailNotifier(string smtpServer)
+    /// <summary>
+    /// Канал электронной почты.
+    /// </summary>
+    public sealed class EmailNotifier : NotifierBase
     {
-        _smtpServer = smtpServer;
-    }
-
-    public string ChannelName => "EMAIL";
-
-    public void Send(User user, string message)
-    {
-        Log.Information("[EMAIL] Отправка на {Email} через {Smtp}: {Message}",
-            user.Email, _smtpServer, message);
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EmailNotifier"/> class.
+        /// </summary>
+        /// <param name="smtpServer">Адрес SMTP-сервера.</param>
+        public EmailNotifier(string smtpServer)
+            : base(smtpServer, "EMAIL")
+        {
+        }
     }
 }

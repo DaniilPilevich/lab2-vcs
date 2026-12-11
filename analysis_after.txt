@@ -1,0 +1,11 @@
+Статический анализ ПОСЛЕ улучшений
+Команда: dotnet build NotificationSystem/NotificationSystem.csproj -c Release
+Инструменты: StyleCop.Analyzers 1.3.180, SonarAnalyzer.CSharp 10.38.0.16364, SecurityCodeScan 3.5.4
+Уникальных предупреждений: 1
+По кодам:
+  SCS9999: 1
+
+CSC : warning SCS9999: This package is legacy and is no longer maintained. (https://security-code-scan.github.io/#SCS9999)
+
+Тесты: dotnet test Lab1.Notifications.sln -c Release
+Пройдено 11, не пройдено 0.

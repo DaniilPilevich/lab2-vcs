@@ -44,6 +44,14 @@ public sealed class NotifierTests
     }
 
     [Fact]
+    public void SmsNotifier_Send_Rejects_Empty_Message()
+    {
+        var notifier = new SmsNotifier("api.test");
+        var user = new User { Id = 1, Name = "Test", Phone = "+375291234567" };
+        Assert.Throws<ArgumentException>(() => notifier.Send(user, "  "));
+    }
+
+    [Fact]
     public void TelegramNotifier_Send_Does_Not_Throw()
     {
         var notifier = new TelegramNotifier("@token");

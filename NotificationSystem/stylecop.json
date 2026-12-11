@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/DotNetAnalyzers/StyleCopAnalyzers/master/StyleCop.Analyzers/StyleCop.Analyzers/Settings/stylecop.schema.json",
+  "settings": {
+    "documentationRules": {
+      "companyName": "BarSU IST-41",
+      "copyrightText": "Copyright (c) BarSU IST-41. Laboratory work, variant 7.",
+      "documentInterfaces": true,
+      "documentInternalElements": false,
+      "documentPrivateElements": false
+    }
+  }
+}

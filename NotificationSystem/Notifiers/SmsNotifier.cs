@@ -1,23 +1,21 @@
-using NotificationSystem.Abstractions;
-using NotificationSystem.Models;
-using Serilog;
+// <copyright file="SmsNotifier.cs" company="BarSU IST-41">
+// Copyright (c) BarSU IST-41. Laboratory work, variant 7.
+// </copyright>
 
-namespace NotificationSystem.Notifiers;
-
-public sealed class SmsNotifier : INotifier
+namespace NotificationSystem.Notifiers
 {
-    private readonly string _apiGateway;
-
-    public SmsNotifier(string apiGateway)
+    /// <summary>
+    /// Канал SMS.
+    /// </summary>
+    public sealed class SmsNotifier : NotifierBase
     {
-        _apiGateway = apiGateway;
-    }
-
-    public string ChannelName => "SMS";
-
-    public void Send(User user, string message)
-    {
-        Log.Information("[SMS] Отправка на {Phone} через {Gateway}: {Message}",
-            user.Phone, _apiGateway, message);
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SmsNotifier"/> class.
+        /// </summary>
+        /// <param name="apiGateway">Адрес SMS-шлюза.</param>
+        public SmsNotifier(string apiGateway)
+            : base(apiGateway, "SMS")
+        {
+        }
     }
 }

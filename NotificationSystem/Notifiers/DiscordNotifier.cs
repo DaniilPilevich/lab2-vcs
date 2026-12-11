@@ -1,24 +1,21 @@
-using NotificationSystem.Abstractions;
-using NotificationSystem.Models;
-using Serilog;
+// <copyright file="DiscordNotifier.cs" company="BarSU IST-41">
+// Copyright (c) BarSU IST-41. Laboratory work, variant 7.
+// </copyright>
 
-namespace NotificationSystem.Notifiers;
-
-// Дополнительный модуль для ветки feature/new-module (ЛР №2)
-public sealed class DiscordNotifier : INotifier
+namespace NotificationSystem.Notifiers
 {
-    private readonly string _webhookUrl;
-
-    public DiscordNotifier(string webhookUrl)
+    /// <summary>
+    /// Дополнительный канал Discord из ветки feature/new-module.
+    /// </summary>
+    public sealed class DiscordNotifier : NotifierBase
     {
-        _webhookUrl = webhookUrl;
-    }
-
-    public string ChannelName => "DISCORD";
-
-    public void Send(User user, string message)
-    {
-        Log.Information("[DISCORD] Отправка {Name} через {Webhook}: {Message}",
-            user.Name, _webhookUrl, message);
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DiscordNotifier"/> class.
+        /// </summary>
+        /// <param name="webhookUrl">Адрес webhook. В журнал не записывается.</param>
+        public DiscordNotifier(string webhookUrl)
+            : base(webhookUrl, "DISCORD")
+        {
+        }
     }
 }
